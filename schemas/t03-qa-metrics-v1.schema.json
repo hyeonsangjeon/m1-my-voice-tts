@@ -1,0 +1,369 @@
+{
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t03-qa-metrics-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "audio_metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "clipping": {
+          "additionalProperties": false,
+          "properties": {
+            "exact_full_scale_sample_count": {"minimum": 0, "type": "integer"},
+            "near_full_scale_abs_threshold": {"const": 32736, "type": "integer"},
+            "near_full_scale_max_run_samples": {"minimum": 0, "type": "integer"},
+            "near_full_scale_ratio_ppm": {"maximum": 1000000, "minimum": 0, "type": "integer"},
+            "near_full_scale_sample_count": {"minimum": 0, "type": "integer"}
+          },
+          "required": [
+            "exact_full_scale_sample_count",
+            "near_full_scale_abs_threshold",
+            "near_full_scale_sample_count",
+            "near_full_scale_ratio_ppm",
+            "near_full_scale_max_run_samples"
+          ],
+          "type": "object"
+        },
+        "duration_ms": {"minimum": 1, "type": "integer"},
+        "energy_boundary": {
+          "additionalProperties": false,
+          "properties": {
+            "frame_ms": {"const": 10, "type": "integer"},
+            "leading_silence_ms": {"minimum": 0, "type": "integer"},
+            "threshold_millidbfs": {"const": -40000, "type": "integer"},
+            "trailing_silence_ms": {"minimum": 0, "type": "integer"}
+          },
+          "required": ["frame_ms", "threshold_millidbfs", "leading_silence_ms", "trailing_silence_ms"],
+          "type": "object"
+        },
+        "frame_count": {"minimum": 1, "type": "integer"},
+        "level": {
+          "additionalProperties": false,
+          "properties": {
+            "metric": {"const": "unweighted_pcm_rms_proxy", "type": "string"},
+            "peak_millidbfs": {"type": ["integer", "null"]},
+            "rms_millidbfs": {"type": ["integer", "null"]}
+          },
+          "required": ["metric", "rms_millidbfs", "peak_millidbfs"],
+          "type": "object"
+        },
+        "sample_rate_hz": {"const": 44100, "type": "integer"}
+      },
+      "required": ["sample_rate_hz", "frame_count", "duration_ms", "energy_boundary", "level", "clipping"],
+      "type": "object"
+    },
+    "dataset_id": {"pattern": "^[a-z][a-z0-9_]*$", "type": "string"},
+    "duration_model": {
+      "additionalProperties": false,
+      "properties": {
+        "residual_ms": {"type": "integer"},
+        "robust_z_milli": {"type": "integer"}
+      },
+      "required": ["residual_ms", "robust_z_milli"],
+      "type": "object"
+    },
+    "file_name": {"pattern": "^[0-9a-f]{32}\\.wav$", "type": "string"},
+    "review": {
+      "additionalProperties": false,
+      "properties": {
+        "auto_drop_eligible": {"const": false, "type": "boolean"},
+        "priority_class": {"maximum": 4, "minimum": 1, "type": ["integer", "null"]},
+        "reasons": {
+          "items": {"$ref": "#/$defs/review_reason"},
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": ["priority_class", "reasons", "auto_drop_eligible"],
+      "type": "object"
+    },
+    "schema_version": {"const": "t03-qa-metrics.v1", "type": "string"},
+    "text_metrics": {
+      "additionalProperties": false,
+      "properties": {
+        "asr": {
+          "allOf": [
+            {
+              "properties": {
+                "aws_transcribe": {
+                  "properties": {
+                    "family": {"const": "aws"}
+                  }
+                },
+                "whisper_base": {
+                  "properties": {
+                    "family": {"const": "whisper"}
+                  }
+                },
+                "whisper_medium": {
+                  "properties": {
+                    "family": {"const": "whisper"}
+                  }
+                },
+                "whisper_large": {
+                  "properties": {
+                    "family": {"const": "whisper"}
+                  }
+                }
+              }
+            }
+          ],
+          "additionalProperties": {
+            "additionalProperties": false,
+            "properties": {
+              "alignment": {
+                "additionalProperties": false,
+                "properties": {
+                  "aligned_prefix_omission_char_count": {"minimum": 0, "type": "integer"},
+                  "aligned_suffix_omission_char_count": {"minimum": 0, "type": "integer"},
+                  "match_coverage_basis_points": {
+                    "maximum": 10000,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "matched_char_count": {"minimum": 0, "type": "integer"},
+                  "strict_prefix_match_char_count": {"minimum": 0, "type": "integer"},
+                  "strict_suffix_match_char_count": {"minimum": 0, "type": "integer"}
+                },
+                "required": [
+                  "matched_char_count",
+                  "match_coverage_basis_points",
+                  "strict_prefix_match_char_count",
+                  "strict_suffix_match_char_count",
+                  "aligned_prefix_omission_char_count",
+                  "aligned_suffix_omission_char_count"
+                ],
+                "type": "object"
+              },
+              "char_count_delta": {"type": "integer"},
+              "digit_presence_mismatch": {"type": "boolean"},
+              "family": {"pattern": "^[a-z][a-z0-9_]*$", "type": "string"},
+              "normalized_char_count": {"minimum": 0, "type": "integer"},
+              "passes_shortfall_gate": {"type": "boolean"},
+              "shortfall_basis_points": {"type": "integer"}
+            },
+            "required": [
+              "family",
+              "normalized_char_count",
+              "char_count_delta",
+              "shortfall_basis_points",
+              "passes_shortfall_gate",
+              "digit_presence_mismatch",
+              "alignment"
+            ],
+            "type": "object"
+          },
+          "minProperties": 4,
+          "maxProperties": 4,
+          "propertyNames": {
+            "enum": [
+              "aws_transcribe",
+              "whisper_base",
+              "whisper_medium",
+              "whisper_large"
+            ]
+          },
+          "type": "object"
+        },
+        "consensus": {
+          "additionalProperties": false,
+          "properties": {
+            "cross_family_prefix_omission": {"type": "boolean"},
+            "cross_family_shortfall": {"type": "boolean"},
+            "cross_family_suffix_omission": {"type": "boolean"},
+            "digit_presence_mismatch_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+            "digit_presence_mismatch_sources": {
+              "items": {"$ref": "#/$defs/asr_source"},
+              "maxItems": 4,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "prefix_omission_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+            "prefix_omission_sources": {
+              "items": {"$ref": "#/$defs/asr_source"},
+              "maxItems": 4,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "shortfall_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+            "shortfall_sources": {
+              "items": {"$ref": "#/$defs/asr_source"},
+              "maxItems": 4,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "suffix_omission_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+            "suffix_omission_sources": {
+              "items": {"$ref": "#/$defs/asr_source"},
+              "maxItems": 4,
+              "type": "array",
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "shortfall_source_count",
+            "shortfall_sources",
+            "cross_family_shortfall",
+            "prefix_omission_source_count",
+            "prefix_omission_sources",
+            "cross_family_prefix_omission",
+            "suffix_omission_source_count",
+            "suffix_omission_sources",
+            "cross_family_suffix_omission",
+            "digit_presence_mismatch_source_count",
+            "digit_presence_mismatch_sources"
+          ],
+          "type": "object",
+          "allOf": [
+            {
+              "if": {
+                "properties": {"cross_family_shortfall": {"const": true}},
+                "required": ["cross_family_shortfall"]
+              },
+              "then": {
+                "properties": {"shortfall_source_count": {"minimum": 2}}
+              }
+            },
+            {
+              "if": {
+                "properties": {"cross_family_prefix_omission": {"const": true}},
+                "required": ["cross_family_prefix_omission"]
+              },
+              "then": {
+                "properties": {"prefix_omission_source_count": {"minimum": 2}}
+              }
+            },
+            {
+              "if": {
+                "properties": {"cross_family_suffix_omission": {"const": true}},
+                "required": ["cross_family_suffix_omission"]
+              },
+              "then": {
+                "properties": {"suffix_omission_source_count": {"minimum": 2}}
+              }
+            }
+          ]
+        },
+        "ground_truth_normalized_char_count": {"minimum": 1, "type": "integer"},
+        "normalization": {"const": "NFKC_casefold_keep_alnum_v1", "type": "string"}
+      },
+      "required": ["normalization", "ground_truth_normalized_char_count", "asr", "consensus"],
+      "type": "object"
+    },
+    "utterance_id": {"pattern": "^[0-9a-f]{32}$", "type": "string"}
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "file_name",
+    "utterance_id",
+    "text_metrics",
+    "audio_metrics",
+    "duration_model",
+    "review"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {"priority_class": {"type": "null"}},
+            "required": ["priority_class"]
+          }
+        },
+        "required": ["review"]
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {"reasons": {"maxItems": 0}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {"priority_class": {"const": 4}},
+            "required": ["priority_class"]
+          }
+        },
+        "required": ["review"]
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "reasons": {"const": ["deterministic_clean_audit_sample"]}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "properties": {"priority_class": {"const": 1}},
+            "required": ["priority_class"]
+          }
+        },
+        "required": ["review"]
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "properties": {
+              "reasons": {
+                "allOf": [
+                  {"contains": {"const": "cross_family_text_shortfall"}},
+                  {
+                    "contains": {
+                      "enum": [
+                        "cross_family_prefix_omission",
+                        "cross_family_suffix_omission"
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "title": "T03 private QA metrics",
+  "type": "object",
+  "$defs": {
+    "asr_source": {
+      "enum": [
+        "aws_transcribe",
+        "whisper_base",
+        "whisper_medium",
+        "whisper_large"
+      ],
+      "type": "string"
+    },
+    "review_reason": {
+      "enum": [
+        "cross_family_prefix_omission",
+        "cross_family_suffix_omission",
+        "cross_family_text_shortfall",
+        "deterministic_clean_audit_sample",
+        "digit_presence_mismatch",
+        "duration_outlier",
+        "long_leading_silence",
+        "long_trailing_silence",
+        "multi_asr_prefix_omission",
+        "multi_asr_suffix_omission",
+        "multi_asr_text_shortfall",
+        "near_full_scale_plateau",
+        "no_signal",
+        "quiet_rms_proxy"
+      ],
+      "type": "string"
+    }
+  }
+}

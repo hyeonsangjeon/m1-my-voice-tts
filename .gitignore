@@ -1,0 +1,67 @@
+# Raw and derived speech data
+*.[Tt][Aa][Rr]
+*.[Tt][Aa][Rr].[Gg][Zz]
+*.[Tt][Gg][Zz]
+*.[Ww][Aa][Vv]
+*.[Ff][Ll][Aa][Cc]
+*.[Mm][Pp]3
+*.[Oo][Gg][Gg]
+*.[Oo][Pp][Uu][Ss]
+*.[Mm]4[Aa]
+*.[Aa][Aa][Cc]
+*.[Ww][Ee][Bb][Mm]
+*.[Pp][Cc][Mm]
+*.[Mm][Pp]4
+*.[Mm][Oo][Vv]
+data/
+datasets/
+audio/
+**/manifests/private/
+!scripts/data/
+!scripts/data/**/*.py
+!src/m1_voice_tts/data/
+!src/m1_voice_tts/data/**/*.py
+
+# Model artifacts and experiment output
+checkpoints/
+artifacts/
+outputs/
+runs/
+wandb/
+*.[Cc][Kk][Pp][Tt]
+*.[Pp][Tt]
+*.[Pp][Tt][Hh]
+*.[Ss][Aa][Ff][Ee][Tt][Ee][Nn][Ss][Oo][Rr][Ss]
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+*.[Pp][Ee][Mm]
+*.[Kk][Ee][Yy]
+
+# Python
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node and Cloudflare
+node_modules/
+*.tsbuildinfo
+.wrangler/
+coverage/
+
+# macOS and editors
+.DS_Store
+.idea/
+.vscode/

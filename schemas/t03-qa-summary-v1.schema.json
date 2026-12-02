@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t03-qa-summary-v1.schema.json",
+  "title": "m1-my-voice-tts T03 QA summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "record_count",
+    "queue_record_count",
+    "source",
+    "capabilities",
+    "policy",
+    "policy_sha256",
+    "duration_model",
+    "reason_counts",
+    "priority_counts",
+    "metrics",
+    "review_queue"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "t03-qa-summary.v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "queue_record_count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "capabilities": {
+      "$ref": "#/$defs/capabilities"
+    },
+    "policy": {
+      "$ref": "#/$defs/policy"
+    },
+    "policy_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "duration_model": {
+      "$ref": "#/$defs/duration_model"
+    },
+    "reason_counts": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/review_reason"
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "priority_counts": {
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "1",
+          "2",
+          "3",
+          "4"
+        ]
+      },
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 1
+      }
+    },
+    "metrics": {
+      "$ref": "#/$defs/file_fingerprint"
+    },
+    "review_queue": {
+      "$ref": "#/$defs/file_fingerprint"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "manifest_byte_size",
+        "manifest_sha256",
+        "archive_byte_size",
+        "archive_sha256"
+      ],
+      "properties": {
+        "manifest_byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "archive_byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "capabilities": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "energy_boundary",
+        "rms_level_proxy",
+        "vad",
+        "forced_alignment"
+      ],
+      "properties": {
+        "energy_boundary": {
+          "const": true
+        },
+        "rms_level_proxy": {
+          "const": true
+        },
+        "vad": {
+          "const": false
+        },
+        "forced_alignment": {
+          "const": false
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "normalization",
+        "shortfall_min_chars",
+        "shortfall_min_basis_points",
+        "boundary_min_missing_chars",
+        "energy_silence_frame_ms",
+        "energy_silence_threshold_millidbfs",
+        "long_silence_strictly_greater_than_ms",
+        "duration_outlier_abs_z_milli_strictly_greater_than",
+        "strong_same_family_boundary_source_count",
+        "priority_policy",
+        "queue_ranking",
+        "auto_drop"
+      ],
+      "properties": {
+        "normalization": {
+          "const": "NFKC_casefold_keep_alnum_v1"
+        },
+        "shortfall_min_chars": {
+          "const": 2
+        },
+        "shortfall_min_basis_points": {
+          "const": 1000
+        },
+        "boundary_min_missing_chars": {
+          "const": 2
+        },
+        "energy_silence_frame_ms": {
+          "const": 10
+        },
+        "energy_silence_threshold_millidbfs": {
+          "const": -40000
+        },
+        "long_silence_strictly_greater_than_ms": {
+          "const": 250
+        },
+        "duration_outlier_abs_z_milli_strictly_greater_than": {
+          "const": 3500
+        },
+        "strong_same_family_boundary_source_count": {
+          "const": 3
+        },
+        "priority_policy": {
+          "const": "evidence_strength_v2"
+        },
+        "queue_ranking": {
+          "const": "priority_then_max_consensus_then_total_consensus_then_family_diversity_v1"
+        },
+        "auto_drop": {
+          "const": false
+        }
+      }
+    },
+    "duration_model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "method",
+        "intercept_ms",
+        "slope_ms_per_char",
+        "median_residual_ms",
+        "scaled_mad_ms"
+      ],
+      "properties": {
+        "method": {
+          "const": "ols_duration_ms_by_normalized_char_count_with_scaled_mad_v1"
+        },
+        "intercept_ms": {
+          "type": "number"
+        },
+        "slope_ms_per_char": {
+          "type": "number"
+        },
+        "median_residual_ms": {
+          "type": "number"
+        },
+        "scaled_mad_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "file_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "byte_size",
+        "sha256"
+      ],
+      "properties": {
+        "byte_size": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "review_reason": {
+      "enum": [
+        "cross_family_prefix_omission",
+        "cross_family_suffix_omission",
+        "cross_family_text_shortfall",
+        "deterministic_clean_audit_sample",
+        "digit_presence_mismatch",
+        "duration_outlier",
+        "long_leading_silence",
+        "long_trailing_silence",
+        "multi_asr_prefix_omission",
+        "multi_asr_suffix_omission",
+        "multi_asr_text_shortfall",
+        "near_full_scale_plateau",
+        "no_signal",
+        "quiet_rms_proxy"
+      ],
+      "type": "string"
+    }
+  }
+}

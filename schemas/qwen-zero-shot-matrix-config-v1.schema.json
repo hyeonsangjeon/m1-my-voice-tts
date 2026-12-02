@@ -1,0 +1,297 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/qwen-zero-shot-matrix-config-v1.schema.json",
+    "title": "Private Qwen zero-shot matrix configuration",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "schema_version",
+        "run_id",
+        "model",
+        "runtime",
+        "references",
+        "targets",
+        "matrix",
+        "generation"
+    ],
+    "properties": {
+        "schema_version": {"const": "qwen-zero-shot-matrix-config.private.v1"},
+        "run_id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9._-]{1,63}(?![\\s\\S])"
+        },
+        "model": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "repo_id",
+                "revision",
+                "snapshot_tree_sha256",
+                "output_sample_rate_hz"
+            ],
+            "properties": {
+                "repo_id": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?![\\s\\S])",
+                    "maxLength": 200
+                },
+                "revision": {"$ref": "#/$defs/revision"},
+                "snapshot_tree_sha256": {"$ref": "#/$defs/sha256"},
+                "output_sample_rate_hz": {"const": 24000}
+            }
+        },
+        "runtime": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "python_implementation",
+                "python_version",
+                "platform",
+                "packages"
+            ],
+            "properties": {
+                "python_implementation": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+                },
+                "python_version": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 64,
+                    "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+                },
+                "platform": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 512,
+                    "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+                },
+                "packages": {
+                    "type": "object",
+                    "minProperties": 1,
+                    "maxProperties": 100,
+                    "required": [
+                        "miniaudio",
+                        "mlx",
+                        "mlx-audio",
+                        "numpy",
+                        "tokenizers",
+                        "transformers"
+                    ],
+                    "propertyNames": {
+                        "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+                    },
+                    "properties": {"mlx-audio": {"const": "0.5.1"}},
+                    "additionalProperties": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 128,
+                        "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]*$"
+                    }
+                }
+            }
+        },
+        "references": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 32,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                    "reference_id",
+                    "relative_path",
+                    "audio_sha256",
+                    "sample_rate_hz",
+                    "channels",
+                    "sample_width_bits",
+                    "transcript"
+                ],
+                "properties": {
+                    "reference_id": {"$ref": "#/$defs/safeName"},
+                    "relative_path": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1024,
+                        "pattern": "^[^/\\\\\\u0000-\\u001F\\u007F-\\u009F]+(?:/[^/\\\\\\u0000-\\u001F\\u007F-\\u009F]+)*(?![\\s\\S])",
+                        "not": {"pattern": "(^|/)\\.\\.?(?:/|(?![\\s\\S]))"}
+                    },
+                    "audio_sha256": {"$ref": "#/$defs/sha256"},
+                    "sample_rate_hz": {"const": 24000},
+                    "channels": {"const": 1},
+                    "sample_width_bits": {"const": 16},
+                    "transcript": {"$ref": "#/$defs/singleLineText"}
+                }
+            }
+        },
+        "targets": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 200,
+            "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["target_id", "language", "lang_code", "text"],
+                "properties": {
+                    "target_id": {"$ref": "#/$defs/safeName"},
+                    "language": {
+                        "type": "string",
+                        "enum": [
+                            "de",
+                            "en",
+                            "es",
+                            "fr",
+                            "it",
+                            "ja",
+                            "ko",
+                            "pt",
+                            "ru",
+                            "zh"
+                        ]
+                    },
+                    "lang_code": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 32,
+                        "enum": [
+                            "chinese",
+                            "english",
+                            "french",
+                            "german",
+                            "italian",
+                            "japanese",
+                            "korean",
+                            "portuguese",
+                            "russian",
+                            "spanish"
+                        ]
+                    },
+                    "text": {"$ref": "#/$defs/singleLineText"}
+                },
+                "oneOf": [
+                    {
+                        "properties": {
+                            "language": {"const": "de"},
+                            "lang_code": {"const": "german"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "en"},
+                            "lang_code": {"const": "english"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "es"},
+                            "lang_code": {"const": "spanish"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "fr"},
+                            "lang_code": {"const": "french"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "it"},
+                            "lang_code": {"const": "italian"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "ja"},
+                            "lang_code": {"const": "japanese"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "ko"},
+                            "lang_code": {"const": "korean"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "pt"},
+                            "lang_code": {"const": "portuguese"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "ru"},
+                            "lang_code": {"const": "russian"}
+                        }
+                    },
+                    {
+                        "properties": {
+                            "language": {"const": "zh"},
+                            "lang_code": {"const": "chinese"}
+                        }
+                    }
+                ]
+            }
+        },
+        "matrix": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["temperatures_milli", "seeds", "expected_item_count"],
+            "properties": {
+                "temperatures_milli": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 32,
+                    "uniqueItems": true,
+                    "items": {"type": "integer", "minimum": 1, "maximum": 2000}
+                },
+                "seeds": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 128,
+                    "uniqueItems": true,
+                    "items": {"type": "integer", "minimum": 0, "maximum": 4294967295}
+                },
+                "expected_item_count": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                }
+            }
+        },
+        "generation": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+                "top_k",
+                "top_p_milli",
+                "repetition_penalty_requested_milli",
+                "max_tokens",
+                "stream"
+            ],
+            "properties": {
+                "top_k": {"type": "integer", "minimum": 1, "maximum": 10000},
+                "top_p_milli": {"type": "integer", "minimum": 1, "maximum": 1000},
+                "repetition_penalty_requested_milli": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000
+                },
+                "max_tokens": {"type": "integer", "minimum": 1, "maximum": 100000},
+                "stream": {"const": false}
+            }
+        }
+    },
+    "$defs": {
+        "safeName": {"type": "string", "pattern": "^[a-z][a-z0-9_-]{0,47}(?![\\s\\S])"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}(?![\\s\\S])"},
+        "revision": {"type": "string", "pattern": "^[0-9a-f]{40,64}(?![\\s\\S])"},
+        "singleLineText": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000,
+            "pattern": "^(?!\\s)[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029]*[^\\u0000-\\u001F\\u007F-\\u009F\\u2028\\u2029\\s](?![\\s\\S])"
+        }
+    }
+}

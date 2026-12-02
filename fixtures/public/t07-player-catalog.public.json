@@ -1,0 +1,624 @@
+{
+  "schema_version": "t07-player-catalog.v1",
+  "catalog_id": "cat_00000000000000000000000000000001",
+  "artifacts": [
+    {
+      "schema_version": "t07-synthesis-artifact.v1",
+      "artifact_id": "syn_10000000000000000000000000000001",
+      "run_id": "run_10000000000000000000000000000001",
+      "evaluation_item_id": "eval_00000000000000000000000000000001",
+      "sample_id": "ko-0128",
+      "variant": "zero_shot",
+      "model": {
+        "model_id": "mdl_11111111111111111111111111111111",
+        "family": "qwen3_tts",
+        "display_name": "Qwen3-TTS"
+      },
+      "checkpoint": {
+        "checkpoint_id": "ckp_11111111111111111111111111111111",
+        "kind": "base",
+        "display_name": "Qwen3-TTS Base",
+        "training_step": null,
+        "epoch": null
+      },
+      "language": "ko-KR",
+      "text": {
+        "text_id": "txt_00000000000000000000000000000001",
+        "content": "기술은 사람의 목소리를 더 멀리 전할 수 있어요."
+      },
+      "reference": {
+        "reference_id": "ref_00000000000000000000000000000001",
+        "language": "ko-KR",
+        "transcript": null,
+        "audio": {
+          "object_id": "obj_10000000000000000000000000000001",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "byte_size": 32000,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 192000,
+          "duration_ms": 4000
+        },
+        "playback_audio": {
+          "object_id": "obj_10000000000000000000000000000001",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "byte_size": 32000,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 192000,
+          "duration_ms": 4000,
+          "source_audio_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      },
+      "generated_audio": {
+        "object_id": "obj_20000000000000000000000000000001",
+        "sha256": "2111111111111111111111111111111111111111111111111111111111111111",
+        "byte_size": 32000,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 192000,
+        "duration_ms": 4000
+      },
+      "playback_audio": {
+        "object_id": "obj_20000000000000000000000000000001",
+        "sha256": "2111111111111111111111111111111111111111111111111111111111111111",
+        "byte_size": 32000,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 192000,
+        "duration_ms": 4000,
+        "source_audio_sha256": "2111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "settings": {
+        "config_id": "cfg_11111111111111111111111111111111",
+        "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "conditioning_mode": "reference_audio",
+        "seed": 42,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "guidance_scale": null,
+        "max_new_tokens": null,
+        "inference_steps": null,
+        "speed": 1.0,
+        "precision": "bf16",
+        "streaming": false
+      },
+      "metrics": {
+        "metric_profile_id": "met_11111111111111111111111111111111",
+        "metric_profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cer": null,
+        "wer": null,
+        "speaker_similarity": null
+      }
+    },
+    {
+      "schema_version": "t07-synthesis-artifact.v1",
+      "artifact_id": "syn_20000000000000000000000000000001",
+      "run_id": "run_20000000000000000000000000000001",
+      "evaluation_item_id": "eval_00000000000000000000000000000001",
+      "sample_id": "ko-0128",
+      "variant": "fine_tuned",
+      "model": {
+        "model_id": "mdl_11111111111111111111111111111111",
+        "family": "qwen3_tts",
+        "display_name": "Qwen3-TTS"
+      },
+      "checkpoint": {
+        "checkpoint_id": "ckp_22222222222222222222222222222222",
+        "kind": "full_finetune",
+        "display_name": "baseline-ko-v1",
+        "training_step": 2500,
+        "epoch": 3.0
+      },
+      "language": "ko-KR",
+      "text": {
+        "text_id": "txt_00000000000000000000000000000001",
+        "content": "기술은 사람의 목소리를 더 멀리 전할 수 있어요."
+      },
+      "reference": {
+        "reference_id": "ref_00000000000000000000000000000001",
+        "language": "ko-KR",
+        "transcript": null,
+        "audio": {
+          "object_id": "obj_10000000000000000000000000000001",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "byte_size": 32000,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 192000,
+          "duration_ms": 4000
+        },
+        "playback_audio": {
+          "object_id": "obj_10000000000000000000000000000001",
+          "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+          "byte_size": 32000,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 192000,
+          "duration_ms": 4000,
+          "source_audio_sha256": "1111111111111111111111111111111111111111111111111111111111111111"
+        }
+      },
+      "generated_audio": {
+        "object_id": "obj_30000000000000000000000000000001",
+        "sha256": "3111111111111111111111111111111111111111111111111111111111111111",
+        "byte_size": 32000,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 192000,
+        "duration_ms": 4000
+      },
+      "playback_audio": {
+        "object_id": "obj_30000000000000000000000000000001",
+        "sha256": "3111111111111111111111111111111111111111111111111111111111111111",
+        "byte_size": 32000,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 192000,
+        "duration_ms": 4000,
+        "source_audio_sha256": "3111111111111111111111111111111111111111111111111111111111111111"
+      },
+      "settings": {
+        "config_id": "cfg_22222222222222222222222222222222",
+        "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "conditioning_mode": "reference_audio",
+        "seed": 42,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "guidance_scale": null,
+        "max_new_tokens": null,
+        "inference_steps": null,
+        "speed": 1.0,
+        "precision": "bf16",
+        "streaming": false
+      },
+      "metrics": {
+        "metric_profile_id": "met_11111111111111111111111111111111",
+        "metric_profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cer": null,
+        "wer": null,
+        "speaker_similarity": null
+      }
+    },
+    {
+      "schema_version": "t07-synthesis-artifact.v1",
+      "artifact_id": "syn_10000000000000000000000000000002",
+      "run_id": "run_10000000000000000000000000000001",
+      "evaluation_item_id": "eval_00000000000000000000000000000002",
+      "sample_id": "ko-1042",
+      "variant": "zero_shot",
+      "model": {
+        "model_id": "mdl_11111111111111111111111111111111",
+        "family": "qwen3_tts",
+        "display_name": "Qwen3-TTS"
+      },
+      "checkpoint": {
+        "checkpoint_id": "ckp_11111111111111111111111111111111",
+        "kind": "base",
+        "display_name": "Qwen3-TTS Base",
+        "training_step": null,
+        "epoch": null
+      },
+      "language": "ko-KR",
+      "text": {
+        "text_id": "txt_00000000000000000000000000000002",
+        "content": "따뜻한 목소리는 마음을 움직입니다."
+      },
+      "reference": {
+        "reference_id": "ref_00000000000000000000000000000002",
+        "language": "ko-KR",
+        "transcript": null,
+        "audio": {
+          "object_id": "obj_10000000000000000000000000000002",
+          "sha256": "1222222222222222222222222222222222222222222222222222222222222222",
+          "byte_size": 33600,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 201600,
+          "duration_ms": 4200
+        },
+        "playback_audio": {
+          "object_id": "obj_10000000000000000000000000000002",
+          "sha256": "1222222222222222222222222222222222222222222222222222222222222222",
+          "byte_size": 33600,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 201600,
+          "duration_ms": 4200,
+          "source_audio_sha256": "1222222222222222222222222222222222222222222222222222222222222222"
+        }
+      },
+      "generated_audio": {
+        "object_id": "obj_20000000000000000000000000000002",
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "byte_size": 33600,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 201600,
+        "duration_ms": 4200
+      },
+      "playback_audio": {
+        "object_id": "obj_20000000000000000000000000000002",
+        "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+        "byte_size": 33600,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 201600,
+        "duration_ms": 4200,
+        "source_audio_sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "settings": {
+        "config_id": "cfg_11111111111111111111111111111111",
+        "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "conditioning_mode": "reference_audio",
+        "seed": 42,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "guidance_scale": null,
+        "max_new_tokens": null,
+        "inference_steps": null,
+        "speed": 1.0,
+        "precision": "bf16",
+        "streaming": false
+      },
+      "metrics": {
+        "metric_profile_id": "met_11111111111111111111111111111111",
+        "metric_profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cer": null,
+        "wer": null,
+        "speaker_similarity": null
+      }
+    },
+    {
+      "schema_version": "t07-synthesis-artifact.v1",
+      "artifact_id": "syn_20000000000000000000000000000002",
+      "run_id": "run_20000000000000000000000000000001",
+      "evaluation_item_id": "eval_00000000000000000000000000000002",
+      "sample_id": "ko-1042",
+      "variant": "fine_tuned",
+      "model": {
+        "model_id": "mdl_11111111111111111111111111111111",
+        "family": "qwen3_tts",
+        "display_name": "Qwen3-TTS"
+      },
+      "checkpoint": {
+        "checkpoint_id": "ckp_22222222222222222222222222222222",
+        "kind": "full_finetune",
+        "display_name": "baseline-ko-v1",
+        "training_step": 2500,
+        "epoch": 3.0
+      },
+      "language": "ko-KR",
+      "text": {
+        "text_id": "txt_00000000000000000000000000000002",
+        "content": "따뜻한 목소리는 마음을 움직입니다."
+      },
+      "reference": {
+        "reference_id": "ref_00000000000000000000000000000002",
+        "language": "ko-KR",
+        "transcript": null,
+        "audio": {
+          "object_id": "obj_10000000000000000000000000000002",
+          "sha256": "1222222222222222222222222222222222222222222222222222222222222222",
+          "byte_size": 33600,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 201600,
+          "duration_ms": 4200
+        },
+        "playback_audio": {
+          "object_id": "obj_10000000000000000000000000000002",
+          "sha256": "1222222222222222222222222222222222222222222222222222222222222222",
+          "byte_size": 33600,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 201600,
+          "duration_ms": 4200,
+          "source_audio_sha256": "1222222222222222222222222222222222222222222222222222222222222222"
+        }
+      },
+      "generated_audio": {
+        "object_id": "obj_30000000000000000000000000000002",
+        "sha256": "3222222222222222222222222222222222222222222222222222222222222222",
+        "byte_size": 33600,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 201600,
+        "duration_ms": 4200
+      },
+      "playback_audio": {
+        "object_id": "obj_30000000000000000000000000000002",
+        "sha256": "3222222222222222222222222222222222222222222222222222222222222222",
+        "byte_size": 33600,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 201600,
+        "duration_ms": 4200,
+        "source_audio_sha256": "3222222222222222222222222222222222222222222222222222222222222222"
+      },
+      "settings": {
+        "config_id": "cfg_22222222222222222222222222222222",
+        "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "conditioning_mode": "reference_audio",
+        "seed": 42,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "guidance_scale": null,
+        "max_new_tokens": null,
+        "inference_steps": null,
+        "speed": 1.0,
+        "precision": "bf16",
+        "streaming": false
+      },
+      "metrics": {
+        "metric_profile_id": "met_11111111111111111111111111111111",
+        "metric_profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cer": null,
+        "wer": null,
+        "speaker_similarity": null
+      }
+    },
+    {
+      "schema_version": "t07-synthesis-artifact.v1",
+      "artifact_id": "syn_10000000000000000000000000000003",
+      "run_id": "run_10000000000000000000000000000001",
+      "evaluation_item_id": "eval_00000000000000000000000000000003",
+      "sample_id": "en-0001",
+      "variant": "zero_shot",
+      "model": {
+        "model_id": "mdl_11111111111111111111111111111111",
+        "family": "qwen3_tts",
+        "display_name": "Qwen3-TTS"
+      },
+      "checkpoint": {
+        "checkpoint_id": "ckp_11111111111111111111111111111111",
+        "kind": "base",
+        "display_name": "Qwen3-TTS Base",
+        "training_step": null,
+        "epoch": null
+      },
+      "language": "en-US",
+      "text": {
+        "text_id": "txt_00000000000000000000000000000003",
+        "content": "Technology can carry our voice further."
+      },
+      "reference": {
+        "reference_id": "ref_00000000000000000000000000000003",
+        "language": "ko-KR",
+        "transcript": null,
+        "audio": {
+          "object_id": "obj_10000000000000000000000000000003",
+          "sha256": "1333333333333333333333333333333333333333333333333333333333333333",
+          "byte_size": 35200,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 211200,
+          "duration_ms": 4400
+        },
+        "playback_audio": {
+          "object_id": "obj_10000000000000000000000000000003",
+          "sha256": "1333333333333333333333333333333333333333333333333333333333333333",
+          "byte_size": 35200,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 211200,
+          "duration_ms": 4400,
+          "source_audio_sha256": "1333333333333333333333333333333333333333333333333333333333333333"
+        }
+      },
+      "generated_audio": {
+        "object_id": "obj_20000000000000000000000000000003",
+        "sha256": "2333333333333333333333333333333333333333333333333333333333333333",
+        "byte_size": 35200,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 211200,
+        "duration_ms": 4400
+      },
+      "playback_audio": {
+        "object_id": "obj_20000000000000000000000000000003",
+        "sha256": "2333333333333333333333333333333333333333333333333333333333333333",
+        "byte_size": 35200,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 211200,
+        "duration_ms": 4400,
+        "source_audio_sha256": "2333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "settings": {
+        "config_id": "cfg_11111111111111111111111111111111",
+        "config_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "conditioning_mode": "reference_audio",
+        "seed": 42,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "guidance_scale": null,
+        "max_new_tokens": null,
+        "inference_steps": null,
+        "speed": 1.0,
+        "precision": "bf16",
+        "streaming": false
+      },
+      "metrics": {
+        "metric_profile_id": "met_11111111111111111111111111111111",
+        "metric_profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cer": null,
+        "wer": null,
+        "speaker_similarity": null
+      }
+    },
+    {
+      "schema_version": "t07-synthesis-artifact.v1",
+      "artifact_id": "syn_20000000000000000000000000000003",
+      "run_id": "run_20000000000000000000000000000001",
+      "evaluation_item_id": "eval_00000000000000000000000000000003",
+      "sample_id": "en-0001",
+      "variant": "fine_tuned",
+      "model": {
+        "model_id": "mdl_11111111111111111111111111111111",
+        "family": "qwen3_tts",
+        "display_name": "Qwen3-TTS"
+      },
+      "checkpoint": {
+        "checkpoint_id": "ckp_22222222222222222222222222222222",
+        "kind": "full_finetune",
+        "display_name": "baseline-ko-v1",
+        "training_step": 2500,
+        "epoch": 3.0
+      },
+      "language": "en-US",
+      "text": {
+        "text_id": "txt_00000000000000000000000000000003",
+        "content": "Technology can carry our voice further."
+      },
+      "reference": {
+        "reference_id": "ref_00000000000000000000000000000003",
+        "language": "ko-KR",
+        "transcript": null,
+        "audio": {
+          "object_id": "obj_10000000000000000000000000000003",
+          "sha256": "1333333333333333333333333333333333333333333333333333333333333333",
+          "byte_size": 35200,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 211200,
+          "duration_ms": 4400
+        },
+        "playback_audio": {
+          "object_id": "obj_10000000000000000000000000000003",
+          "sha256": "1333333333333333333333333333333333333333333333333333333333333333",
+          "byte_size": 35200,
+          "media_type": "audio/ogg",
+          "codec": "opus",
+          "sample_rate_hz": 48000,
+          "channels": 1,
+          "sample_width_bits": null,
+          "frame_count": 211200,
+          "duration_ms": 4400,
+          "source_audio_sha256": "1333333333333333333333333333333333333333333333333333333333333333"
+        }
+      },
+      "generated_audio": {
+        "object_id": "obj_30000000000000000000000000000003",
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "byte_size": 35200,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 211200,
+        "duration_ms": 4400
+      },
+      "playback_audio": {
+        "object_id": "obj_30000000000000000000000000000003",
+        "sha256": "3333333333333333333333333333333333333333333333333333333333333333",
+        "byte_size": 35200,
+        "media_type": "audio/ogg",
+        "codec": "opus",
+        "sample_rate_hz": 48000,
+        "channels": 1,
+        "sample_width_bits": null,
+        "frame_count": 211200,
+        "duration_ms": 4400,
+        "source_audio_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      },
+      "settings": {
+        "config_id": "cfg_22222222222222222222222222222222",
+        "config_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "conditioning_mode": "reference_audio",
+        "seed": 42,
+        "temperature": 0.8,
+        "top_p": 0.95,
+        "top_k": 50,
+        "repetition_penalty": 1.05,
+        "guidance_scale": null,
+        "max_new_tokens": null,
+        "inference_steps": null,
+        "speed": 1.0,
+        "precision": "bf16",
+        "streaming": false
+      },
+      "metrics": {
+        "metric_profile_id": "met_11111111111111111111111111111111",
+        "metric_profile_sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "cer": null,
+        "wer": null,
+        "speaker_similarity": null
+      }
+    }
+  ]
+}

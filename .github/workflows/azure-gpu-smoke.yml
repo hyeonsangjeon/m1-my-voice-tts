@@ -1,0 +1,59 @@
+name: Azure GPU runner smoke test
+
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: azure-gpu-runner
+  cancel-in-progress: false
+
+jobs:
+  start-vm:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Start GPU VM
+        run: >-
+          az vm start
+          --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}"
+          --name "${{ vars.AZURE_VM_NAME }}"
+
+  gpu-smoke:
+    needs: start-vm
+    runs-on: [self-hosted, linux, x64, azure-gpu]
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check the GPU runner
+        run: bash scripts/ci/gpu-smoke.sh
+
+  deallocate-vm:
+    needs: [start-vm, gpu-smoke]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Sign in to Azure with OIDC
+        uses: azure/login@v2
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+      - name: Stop and deallocate GPU VM
+        run: >-
+          az vm deallocate
+          --resource-group "${{ vars.AZURE_RESOURCE_GROUP }}"
+          --name "${{ vars.AZURE_VM_NAME }}"
+

@@ -1,0 +1,75 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  repository-guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Reject raw data and large artifacts
+        run: bash scripts/ci/guard-repository.sh
+
+  python-tests:
+    runs-on: ubuntu-latest
+    env:
+      M1_REQUIRE_FFMPEG_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.11"
+      - name: Install ffmpeg for derivative tests
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes --no-install-recommends ffmpeg
+      - name: Require ffmpeg for derivative tests
+        run: |
+          command -v ffmpeg
+          ffmpeg -hide_banner -version
+      - name: Install pinned uv
+        run: python -m pip install uv==0.11.26
+      - name: Sync locked project and contract dependencies
+        run: uv sync --frozen --extra contracts
+      - name: Smoke installed manifest CLI
+        run: |
+          uv run m1-voice-build-manifest --help
+          uv run m1-voice-build-derivatives --help
+          uv run m1-voice-build-qa --help
+          uv run m1-voice-run-demo --help
+          uv run m1-voice-mlx-preset --help
+          uv run m1-voice-mlx-preset --list-presets
+          uv run python scripts/experiments/run_qwen_zero_shot_matrix.py --help
+      - name: Run Python tests
+        run: uv run python -m unittest discover -s tests -p 'test_*.py'
+
+  player-tests:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/player
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: apps/player/package-lock.json
+      - name: Install player dependencies
+        run: npm ci
+      - name: Typecheck player and Worker
+        run: npm run typecheck
+      - name: Run player and Worker tests
+        run: npm test
+      - name: Run catalog semantic validator
+        run: npm run validate:catalog -- ../../fixtures/public/t07-player-catalog.public.json
+      - name: Build static player
+        run: npm run build
+      - name: Bundle Cloudflare Worker without deploying
+        run: npx wrangler deploy --dry-run --outdir "$RUNNER_TEMP/worker-dry-run"

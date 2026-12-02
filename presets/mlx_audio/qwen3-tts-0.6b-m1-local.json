@@ -1,0 +1,64 @@
+{
+  "schema_version": "mlx-audio-preset.v1",
+  "preset_id": "qwen3-tts-0.6b-m1-local",
+  "display_name": "Qwen3-TTS 12Hz 0.6B Base (Apple Silicon Local)",
+  "description": "Compact Apple Silicon local zero-shot voice synthesis preset targeting Qwen3-TTS 12Hz 0.6B Base via mlx-audio 0.5.1 in strict offline mode. Weights are not bundled and must be supplied locally via --model-snapshot.",
+  "hardware_target": {
+    "architecture": "arm64",
+    "platform": "darwin",
+    "recommended_unified_memory_gb": 16,
+    "notes": "Targets 16 GB+ Apple Silicon Macs for local pipeline smoke checks and compact zero-shot experiments. Actual unified memory footprint depends on snapshot precision and prompt length."
+  },
+  "model": {
+    "repo_id": "Qwen/Qwen3-TTS-12Hz-0.6B-Base",
+    "family": "qwen3_tts",
+    "variant": "base",
+    "output_sample_rate_hz": 24000,
+    "weights_bundled": false
+  },
+  "runtime": {
+    "mlx_audio_version": "0.5.1",
+    "required_packages": [
+      "miniaudio",
+      "mlx",
+      "mlx-audio",
+      "numpy",
+      "tokenizers",
+      "transformers"
+    ],
+    "offline_env": {
+      "HF_HUB_OFFLINE": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "TRANSFORMERS_OFFLINE": "1"
+    },
+    "network_policy": "loopback_offline_only"
+  },
+  "reference_audio_contract": {
+    "sample_rate_hz": 24000,
+    "channels": 1,
+    "sample_width_bits": 16,
+    "min_duration_ms": 3000,
+    "max_duration_ms": 30000
+  },
+  "generation_defaults": {
+    "supported_languages": ["ko", "en"],
+    "temperature": 0.7,
+    "top_k": 50,
+    "top_p": 0.95,
+    "repetition_penalty": 1.5,
+    "max_tokens": 1024,
+    "stream": false,
+    "default_seed": 42
+  },
+  "verification": {
+    "offline_verification_supported": true,
+    "live_weights_executed": false,
+    "metrics_status": "unmeasured_offline",
+    "reported_metrics": {
+      "mos": null,
+      "rtf": null,
+      "cer": null,
+      "wer": null
+    }
+  }
+}

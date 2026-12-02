@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t07-synthesis-artifact-v1.schema.json",
+  "title": "m1-my-voice-tts T07 synthesis artifact record",
+  "description": "One private synthesis result. Storage locations and credentials are deliberately excluded. Cross-record and arithmetic constraints require the documented semantic validator.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "artifact_id",
+    "run_id",
+    "evaluation_item_id",
+    "sample_id",
+    "variant",
+    "model",
+    "checkpoint",
+    "language",
+    "text",
+    "reference",
+    "generated_audio",
+    "playback_audio",
+    "settings",
+    "metrics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "t07-synthesis-artifact.v1"
+    },
+    "artifact_id": {
+      "$ref": "#/$defs/artifactId"
+    },
+    "run_id": {
+      "$ref": "#/$defs/runId"
+    },
+    "evaluation_item_id": {
+      "$ref": "#/$defs/evaluationItemId"
+    },
+    "sample_id": {
+      "type": "string",
+      "pattern": "^[a-z]{2,8}-[a-z0-9][a-z0-9_-]{0,31}$"
+    },
+    "variant": {
+      "enum": ["zero_shot", "fine_tuned"]
+    },
+    "model": {
+      "$ref": "#/$defs/model"
+    },
+    "checkpoint": {
+      "$ref": "#/$defs/checkpoint"
+    },
+    "language": {
+      "$ref": "#/$defs/language"
+    },
+    "text": {
+      "$ref": "#/$defs/text"
+    },
+    "reference": {
+      "$ref": "#/$defs/reference"
+    },
+    "generated_audio": {
+      "$ref": "#/$defs/canonicalAudioAsset"
+    },
+    "playback_audio": {
+      "$ref": "#/$defs/playbackAudioAsset"
+    },
+    "settings": {
+      "$ref": "#/$defs/settings"
+    },
+    "metrics": {
+      "$ref": "#/$defs/metrics"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "language": {"const": "ko-KR"}
+        },
+        "required": ["language"]
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "properties": {
+              "wer": {"const": null}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "language": {"const": "en-US"}
+        },
+        "required": ["language"]
+      },
+      "then": {
+        "properties": {
+          "metrics": {
+            "properties": {
+              "cer": {"const": null}
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"language": {"const": "ko-KR"}},
+        "required": ["language"]
+      },
+      "then": {
+        "properties": {"sample_id": {"pattern": "^ko-"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"language": {"const": "en-US"}},
+        "required": ["language"]
+      },
+      "then": {
+        "properties": {"sample_id": {"pattern": "^en-"}}
+      }
+    },
+    {
+      "if": {
+        "properties": {"variant": {"const": "zero_shot"}},
+        "required": ["variant"]
+      },
+      "then": {
+        "properties": {
+          "checkpoint": {
+            "properties": {"kind": {"const": "base"}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"variant": {"const": "fine_tuned"}},
+        "required": ["variant"]
+      },
+      "then": {
+        "properties": {
+          "checkpoint": {
+            "properties": {
+              "kind": {"enum": ["full_finetune", "lora", "merged_adapter"]}
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "artifactId": {
+      "type": "string",
+      "pattern": "^syn_[0-9a-f]{32}$"
+    },
+    "runId": {
+      "type": "string",
+      "pattern": "^run_[0-9a-f]{32}$"
+    },
+    "evaluationItemId": {
+      "type": "string",
+      "pattern": "^eval_[0-9a-f]{32}$"
+    },
+    "modelId": {
+      "type": "string",
+      "pattern": "^mdl_[0-9a-f]{32}$"
+    },
+    "checkpointId": {
+      "type": "string",
+      "pattern": "^ckp_[0-9a-f]{32}$"
+    },
+    "textId": {
+      "type": "string",
+      "pattern": "^txt_[0-9a-f]{32}$"
+    },
+    "referenceId": {
+      "type": "string",
+      "pattern": "^ref_[0-9a-f]{32}$"
+    },
+    "objectId": {
+      "type": "string",
+      "pattern": "^obj_[0-9a-f]{32}$"
+    },
+    "configId": {
+      "type": "string",
+      "pattern": "^cfg_[0-9a-f]{32}$"
+    },
+    "metricProfileId": {
+      "type": "string",
+      "pattern": "^met_[0-9a-f]{32}$"
+    },
+    "language": {
+      "enum": ["ko-KR", "en-US"]
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["model_id", "family", "display_name"],
+      "properties": {
+        "model_id": {"$ref": "#/$defs/modelId"},
+        "family": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{1,63}$"
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^(?! )(?!.* $)(?!.*(?:[Hh][Tt][Tt][Pp][Ss]?://|/|\\\\|[?#]))[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069]+$"
+        }
+      }
+    },
+    "checkpoint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "checkpoint_id",
+        "kind",
+        "display_name",
+        "training_step",
+        "epoch"
+      ],
+      "properties": {
+        "checkpoint_id": {"$ref": "#/$defs/checkpointId"},
+        "kind": {
+          "enum": ["base", "full_finetune", "lora", "merged_adapter"]
+        },
+        "display_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^(?! )(?!.* $)(?!.*(?:[Hh][Tt][Tt][Pp][Ss]?://|/|\\\\|[?#]))[^\\u0000-\\u001F\\u007F\\u202A-\\u202E\\u2066-\\u2069]+$"
+        },
+        "training_step": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "epoch": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text_id", "content"],
+      "properties": {
+        "text_id": {"$ref": "#/$defs/textId"},
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000,
+          "pattern": "^(?=.*\\S)[^\\u0000-\\u001F\\u007F]+$"
+        }
+      }
+    },
+    "reference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reference_id", "language", "transcript", "audio", "playback_audio"],
+      "properties": {
+        "reference_id": {"$ref": "#/$defs/referenceId"},
+        "language": {"$ref": "#/$defs/language"},
+        "transcript": {
+          "oneOf": [
+            {"$ref": "#/$defs/text"},
+            {"type": "null"}
+          ]
+        },
+        "audio": {"$ref": "#/$defs/referenceAudioAsset"},
+        "playback_audio": {"$ref": "#/$defs/referencePlaybackAudioAsset"}
+      }
+    },
+    "audioAsset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object_id",
+        "sha256",
+        "byte_size",
+        "media_type",
+        "codec",
+        "sample_rate_hz",
+        "channels",
+        "sample_width_bits",
+        "frame_count",
+        "duration_ms"
+      ],
+      "properties": {
+        "object_id": {"$ref": "#/$defs/objectId"},
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 104857600
+        },
+        "media_type": {
+          "enum": ["audio/wav", "audio/ogg"]
+        },
+        "codec": {
+          "enum": ["pcm_s16le", "opus"]
+        },
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 8000,
+          "maximum": 192000
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
+        },
+        "sample_width_bits": {
+          "type": ["integer", "null"],
+          "minimum": 8,
+          "multipleOf": 8
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 57600000
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300000
+        },
+        "source_audio_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {"media_type": {"const": "audio/wav"}},
+            "required": ["media_type"]
+          },
+          "then": {
+            "properties": {
+              "codec": {"const": "pcm_s16le"},
+              "sample_width_bits": {"const": 16}
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {"media_type": {"const": "audio/ogg"}},
+            "required": ["media_type"]
+          },
+          "then": {
+            "properties": {
+              "codec": {"const": "opus"},
+              "sample_rate_hz": {"enum": [8000, 12000, 16000, 24000, 48000]},
+              "sample_width_bits": {"const": null}
+            }
+          }
+        }
+      ]
+    },
+    "canonicalAudioAsset": {
+      "allOf": [
+        {"$ref": "#/$defs/audioAsset"},
+        {"not": {"required": ["source_audio_sha256"]}}
+      ]
+    },
+    "referenceAudioAsset": {
+      "allOf": [
+        {"$ref": "#/$defs/canonicalAudioAsset"},
+        {
+          "properties": {
+            "byte_size": {"maximum": 52428800},
+            "duration_ms": {"maximum": 60000}
+          }
+        }
+      ]
+    },
+    "playbackAudioAsset": {
+      "allOf": [
+        {"$ref": "#/$defs/audioAsset"},
+        {
+          "required": ["source_audio_sha256"],
+          "properties": {
+            "media_type": {"const": "audio/ogg"},
+            "codec": {"const": "opus"},
+            "sample_rate_hz": {"const": 48000},
+            "channels": {"const": 1},
+            "sample_width_bits": {"const": null},
+            "frame_count": {"maximum": 14400000}
+          }
+        }
+      ]
+    },
+    "referencePlaybackAudioAsset": {
+      "allOf": [
+        {"$ref": "#/$defs/playbackAudioAsset"},
+        {
+          "properties": {
+            "byte_size": {"maximum": 52428800},
+            "duration_ms": {"maximum": 60000},
+            "frame_count": {"maximum": 2880000}
+          }
+        }
+      ]
+    },
+    "settings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "config_id",
+        "config_sha256",
+        "conditioning_mode",
+        "seed",
+        "temperature",
+        "top_p",
+        "top_k",
+        "repetition_penalty",
+        "guidance_scale",
+        "max_new_tokens",
+        "inference_steps",
+        "speed",
+        "precision",
+        "streaming"
+      ],
+      "properties": {
+        "config_id": {"$ref": "#/$defs/configId"},
+        "config_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "conditioning_mode": {
+          "enum": ["reference_audio", "checkpoint_only"]
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "temperature": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 5
+        },
+        "top_p": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 1
+        },
+        "top_k": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "maximum": 100000
+        },
+        "repetition_penalty": {
+          "type": ["number", "null"],
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        },
+        "guidance_scale": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "max_new_tokens": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 1000000
+        },
+        "inference_steps": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0.25,
+          "maximum": 4
+        },
+        "precision": {
+          "enum": ["fp32", "fp16", "bf16", "int8", "int4"]
+        },
+        "streaming": {
+          "const": false
+        }
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["metric_profile_id", "metric_profile_sha256", "cer", "wer", "speaker_similarity"],
+      "properties": {
+        "metric_profile_id": {"$ref": "#/$defs/metricProfileId"},
+        "metric_profile_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "cer": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "wer": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "speaker_similarity": {
+          "type": ["number", "null"],
+          "minimum": -1,
+          "maximum": 1
+        }
+      }
+    }
+  }
+}

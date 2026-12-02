@@ -1,0 +1,194 @@
+{
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t03-review-queue-v1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "auto_drop_eligible": {"const": false, "type": "boolean"},
+    "dataset_id": {"pattern": "^[a-z][a-z0-9_]*$", "type": "string"},
+    "evidence": {
+      "additionalProperties": false,
+      "properties": {
+        "cross_family_shortfall": {"type": "boolean"},
+        "cross_family_prefix_omission": {"type": "boolean"},
+        "cross_family_suffix_omission": {"type": "boolean"},
+        "digit_presence_mismatch_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+        "duration_robust_z_milli": {"type": "integer"},
+        "leading_silence_ms": {"minimum": 0, "type": "integer"},
+        "near_full_scale_ratio_ppm": {"maximum": 1000000, "minimum": 0, "type": "integer"},
+        "prefix_omission_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+        "rms_millidbfs": {"type": ["integer", "null"]},
+        "shortfall_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+        "suffix_omission_source_count": {"maximum": 4, "minimum": 0, "type": "integer"},
+        "trailing_silence_ms": {"minimum": 0, "type": "integer"}
+      },
+      "required": [
+        "shortfall_source_count",
+        "cross_family_shortfall",
+        "prefix_omission_source_count",
+        "cross_family_prefix_omission",
+        "suffix_omission_source_count",
+        "cross_family_suffix_omission",
+        "digit_presence_mismatch_source_count",
+        "leading_silence_ms",
+        "trailing_silence_ms",
+        "duration_robust_z_milli",
+        "rms_millidbfs",
+        "near_full_scale_ratio_ppm"
+      ],
+      "type": "object",
+      "allOf": [
+        {
+          "if": {
+            "properties": {"cross_family_shortfall": {"const": true}},
+            "required": ["cross_family_shortfall"]
+          },
+          "then": {
+            "properties": {"shortfall_source_count": {"minimum": 2}}
+          }
+        },
+        {
+          "if": {
+            "properties": {"cross_family_prefix_omission": {"const": true}},
+            "required": ["cross_family_prefix_omission"]
+          },
+          "then": {
+            "properties": {"prefix_omission_source_count": {"minimum": 2}}
+          }
+        },
+        {
+          "if": {
+            "properties": {"cross_family_suffix_omission": {"const": true}},
+            "required": ["cross_family_suffix_omission"]
+          },
+          "then": {
+            "properties": {"suffix_omission_source_count": {"minimum": 2}}
+          }
+        }
+      ]
+    },
+    "file_name": {"pattern": "^[0-9a-f]{32}\\.wav$", "type": "string"},
+    "priority_class": {"maximum": 4, "minimum": 1, "type": "integer"},
+    "reasons": {
+      "items": {"$ref": "#/$defs/review_reason"},
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "schema_version": {"const": "t03-review-queue.v1", "type": "string"},
+    "utterance_id": {"pattern": "^[0-9a-f]{32}$", "type": "string"}
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "file_name",
+    "utterance_id",
+    "priority_class",
+    "reasons",
+    "evidence",
+    "auto_drop_eligible"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {"priority_class": {"const": 4}},
+        "required": ["priority_class"]
+      },
+      "then": {
+        "properties": {
+          "reasons": {"const": ["deterministic_clean_audit_sample"]}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"priority_class": {"const": 1}},
+        "required": ["priority_class"]
+      },
+      "then": {
+        "properties": {
+          "reasons": {
+            "allOf": [
+              {"contains": {"const": "cross_family_text_shortfall"}},
+              {
+                "contains": {
+                  "enum": [
+                    "cross_family_prefix_omission",
+                    "cross_family_suffix_omission"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reasons": {"contains": {"const": "cross_family_text_shortfall"}}
+        },
+        "required": ["reasons"]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "properties": {"cross_family_shortfall": {"const": true}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reasons": {"contains": {"const": "cross_family_prefix_omission"}}
+        },
+        "required": ["reasons"]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "properties": {"cross_family_prefix_omission": {"const": true}}
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "reasons": {"contains": {"const": "cross_family_suffix_omission"}}
+        },
+        "required": ["reasons"]
+      },
+      "then": {
+        "properties": {
+          "evidence": {
+            "properties": {"cross_family_suffix_omission": {"const": true}}
+          }
+        }
+      }
+    }
+  ],
+  "title": "T03 private manual review queue",
+  "type": "object",
+  "$defs": {
+    "review_reason": {
+      "enum": [
+        "cross_family_prefix_omission",
+        "cross_family_suffix_omission",
+        "cross_family_text_shortfall",
+        "deterministic_clean_audit_sample",
+        "digit_presence_mismatch",
+        "duration_outlier",
+        "long_leading_silence",
+        "long_trailing_silence",
+        "multi_asr_prefix_omission",
+        "multi_asr_suffix_omission",
+        "multi_asr_text_shortfall",
+        "near_full_scale_plateau",
+        "no_signal",
+        "quiet_rms_proxy"
+      ],
+      "type": "string"
+    }
+  }
+}

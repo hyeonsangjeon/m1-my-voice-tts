@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t07-player-catalog-v1.schema.json",
+  "title": "m1-my-voice-tts T07 player catalog",
+  "description": "A private, sanitized collection of T07 synthesis records for the authenticated player.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "catalog_id", "artifacts"],
+  "properties": {
+    "schema_version": {
+      "const": "t07-player-catalog.v1"
+    },
+    "catalog_id": {
+      "type": "string",
+      "pattern": "^cat_[0-9a-f]{32}$"
+    },
+    "artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 10000,
+      "items": {
+        "$ref": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t07-synthesis-artifact-v1.schema.json"
+      }
+    }
+  }
+}

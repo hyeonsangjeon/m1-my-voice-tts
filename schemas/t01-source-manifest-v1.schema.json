@@ -1,0 +1,156 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t01-source-manifest-v1.schema.json",
+  "title": "m1-my-voice-tts T01 source manifest record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "file_name",
+    "utterance_id",
+    "audio",
+    "text",
+    "asr"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "t01-source-manifest.v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "file_name": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}\\.wav$"
+    },
+    "utterance_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "byte_size",
+        "sha256",
+        "sample_rate_hz",
+        "channels",
+        "sample_width_bits",
+        "frame_count",
+        "dual_mono"
+      ],
+      "properties": {
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "sample_rate_hz": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "channels": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sample_width_bits": {
+          "type": "integer",
+          "minimum": 8,
+          "multipleOf": 8
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "dual_mono": {
+          "type": "boolean"
+        }
+      }
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ground_truth", "raw_char_count"],
+      "properties": {
+        "ground_truth": {
+          "type": "string",
+          "minLength": 1
+        },
+        "raw_char_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "asr": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "patternProperties": {
+        "^[a-z][a-z0-9_]*$": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["transcript", "legacy_cer"],
+          "properties": {
+            "transcript": {
+              "type": "string",
+              "minLength": 1
+            },
+            "legacy_cer": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            }
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "dataset_id": {
+            "const": "nlp_voice_3922"
+          }
+        },
+        "required": ["dataset_id"]
+      },
+      "then": {
+        "properties": {
+          "audio": {
+            "properties": {
+              "sample_rate_hz": {
+                "const": 44100
+              },
+              "channels": {
+                "const": 2
+              },
+              "sample_width_bits": {
+                "const": 16
+              },
+              "dual_mono": {
+                "const": true
+              }
+            }
+          },
+          "asr": {
+            "required": [
+              "aws_transcribe",
+              "whisper_base",
+              "whisper_medium",
+              "whisper_large"
+            ],
+            "minProperties": 4,
+            "maxProperties": 4
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "schema_version": "synthetic-demo-corpus.public.v1",
+  "dataset_id": "synthetic_cc0_demo",
+  "license": "CC0-1.0",
+  "synthetic_only": true,
+  "description": "Tiny CC0-1.0 text-only synthetic corpus specification for offline 5-minute pipeline demonstration. Contains zero personal voice recordings and zero private data.",
+  "audio_format": {
+    "sample_rate_hz": 44100,
+    "channels": 2,
+    "sample_width_bits": 16,
+    "dual_mono": true
+  },
+  "asr_sources": [
+    "aws_transcribe",
+    "whisper_base",
+    "whisper_medium",
+    "whisper_large"
+  ],
+  "utterances": [
+    {
+      "file_name": "00000000000000000000000000000001.wav",
+      "utterance_id": "00000000000000000000000000000001",
+      "language": "ko",
+      "demo_case": "clean_short",
+      "expected_priority_class": 4,
+      "ground_truth": "합성 음성 파이프라인 점검.",
+      "synthesis": {
+        "base_frequency_hz": 190,
+        "spoken_duration_ms": 1240,
+        "leading_silence_ms": 60,
+        "trailing_silence_ms": 60,
+        "amplitude_scale": 0.28
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "합성 음성 파이프라인 점검.",
+          "legacy_cer": 0.0
+        },
+        "whisper_base": {
+          "transcript": "합성 음성 파이프라인 점검.",
+          "legacy_cer": 0.0
+        },
+        "whisper_medium": {
+          "transcript": "합성 음성 파이프라인 점검.",
+          "legacy_cer": 0.0
+        },
+        "whisper_large": {
+          "transcript": "합성 음성 파이프라인 점검.",
+          "legacy_cer": 0.0
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000002.wav",
+      "utterance_id": "00000000000000000000000000000002",
+      "language": "ko",
+      "demo_case": "clean_medium",
+      "expected_priority_class": 4,
+      "ground_truth": "결정적 오디오 변환과 검증을 수행합니다.",
+      "synthesis": {
+        "base_frequency_hz": 215,
+        "spoken_duration_ms": 1840,
+        "leading_silence_ms": 70,
+        "trailing_silence_ms": 60,
+        "amplitude_scale": 0.3
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "결정적 오디오 변환과 검증을 수행합니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_base": {
+          "transcript": "결정적 오디오 변환과 검증을 수행합니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_medium": {
+          "transcript": "결정적 오디오 변환과 검증을 수행합니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_large": {
+          "transcript": "결정적 오디오 변환과 검증을 수행합니다.",
+          "legacy_cer": 0.0
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000003.wav",
+      "utterance_id": "00000000000000000000000000000003",
+      "language": "ko",
+      "demo_case": "clean_long",
+      "expected_priority_class": 4,
+      "ground_truth": "공개 데모 코퍼스는 개인 음성 없이 합성 신호로 구성됩니다.",
+      "synthesis": {
+        "base_frequency_hz": 235,
+        "spoken_duration_ms": 2520,
+        "leading_silence_ms": 60,
+        "trailing_silence_ms": 70,
+        "amplitude_scale": 0.29
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "공개 데모 코퍼스는 개인 음성 없이 합성 신호로 구성됩니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_base": {
+          "transcript": "공개 데모 코퍼스는 개인 음성 없이 합성 신호로 구성됩니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_medium": {
+          "transcript": "공개 데모 코퍼스는 개인 음성 없이 합성 신호로 구성됩니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_large": {
+          "transcript": "공개 데모 코퍼스는 개인 음성 없이 합성 신호로 구성됩니다.",
+          "legacy_cer": 0.0
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000004.wav",
+      "utterance_id": "00000000000000000000000000000004",
+      "language": "ko",
+      "demo_case": "clean_extra_long",
+      "expected_priority_class": 4,
+      "ground_truth": "모든 출력 메타데이터는 재현 가능한 체크섬과 스키마 계약으로 검증됩니다.",
+      "synthesis": {
+        "base_frequency_hz": 205,
+        "spoken_duration_ms": 3280,
+        "leading_silence_ms": 70,
+        "trailing_silence_ms": 60,
+        "amplitude_scale": 0.27
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "모든 출력 메타데이터는 재현 가능한 체크섬과 스키마 계약으로 검증됩니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_base": {
+          "transcript": "모든 출력 메타데이터는 재현 가능한 체크섬과 스키마 계약으로 검증됩니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_medium": {
+          "transcript": "모든 출력 메타데이터는 재현 가능한 체크섬과 스키마 계약으로 검증됩니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_large": {
+          "transcript": "모든 출력 메타데이터는 재현 가능한 체크섬과 스키마 계약으로 검증됩니다.",
+          "legacy_cer": 0.0
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000005.wav",
+      "utterance_id": "00000000000000000000000000000005",
+      "language": "ko",
+      "demo_case": "priority_1_cross_family_shortfall_and_prefix_omission",
+      "expected_priority_class": 1,
+      "ground_truth": "안녕하세요 오늘 합성 음성 파이프라인 점검을 시작합니다.",
+      "synthesis": {
+        "base_frequency_hz": 225,
+        "spoken_duration_ms": 2440,
+        "leading_silence_ms": 60,
+        "trailing_silence_ms": 60,
+        "amplitude_scale": 0.3
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "오늘 합성 음성 파이프라인 점검을 시작합니다.",
+          "legacy_cer": 0.1935
+        },
+        "whisper_base": {
+          "transcript": "오늘 합성 음성 파이프라인 점검을 시작합니다.",
+          "legacy_cer": 0.1935
+        },
+        "whisper_medium": {
+          "transcript": "오늘 합성 음성 파이프라인 점검을 시작합니다.",
+          "legacy_cer": 0.1935
+        },
+        "whisper_large": {
+          "transcript": "오늘 합성 음성 파이프라인 점검을 시작합니다.",
+          "legacy_cer": 0.1935
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000006.wav",
+      "utterance_id": "00000000000000000000000000000006",
+      "language": "ko",
+      "demo_case": "priority_2_same_family_three_whisper_prefix_omission",
+      "expected_priority_class": 2,
+      "ground_truth": "지금 모든 음성 품질 지표를 순서대로 확인하고 있습니다.",
+      "synthesis": {
+        "base_frequency_hz": 245,
+        "spoken_duration_ms": 2320,
+        "leading_silence_ms": 60,
+        "trailing_silence_ms": 70,
+        "amplitude_scale": 0.28
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "지금 모든 음성 품질 지표를 순서대로 확인하고 있습니다.",
+          "legacy_cer": 0.0
+        },
+        "whisper_base": {
+          "transcript": "모든 음성 품질 지표를 순서대로 확인하고 있습니다.",
+          "legacy_cer": 0.0968
+        },
+        "whisper_medium": {
+          "transcript": "모든 음성 품질 지표를 순서대로 확인하고 있습니다.",
+          "legacy_cer": 0.0968
+        },
+        "whisper_large": {
+          "transcript": "모든 음성 품질 지표를 순서대로 확인하고 있습니다.",
+          "legacy_cer": 0.0968
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000007.wav",
+      "utterance_id": "00000000000000000000000000000007",
+      "language": "ko",
+      "demo_case": "priority_3_long_silence_and_digit_mismatch",
+      "expected_priority_class": 3,
+      "ground_truth": "합성 시험 기록은 스물여덟 번째 항목까지 정상적으로 저장되었습니다.",
+      "synthesis": {
+        "base_frequency_hz": 195,
+        "spoken_duration_ms": 2060,
+        "leading_silence_ms": 450,
+        "trailing_silence_ms": 450,
+        "amplitude_scale": 0.32
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "합성 시험 기록은 28 번째 항목까지 정상적으로 저장되었습니다.",
+          "legacy_cer": 0.1053
+        },
+        "whisper_base": {
+          "transcript": "합성 시험 기록은 28 번째 항목까지 정상적으로 저장되었습니다.",
+          "legacy_cer": 0.1053
+        },
+        "whisper_medium": {
+          "transcript": "합성 시험 기록은 28 번째 항목까지 정상적으로 저장되었습니다.",
+          "legacy_cer": 0.1053
+        },
+        "whisper_large": {
+          "transcript": "합성 시험 기록은 28 번째 항목까지 정상적으로 저장되었습니다.",
+          "legacy_cer": 0.1053
+        }
+      }
+    },
+    {
+      "file_name": "00000000000000000000000000000008.wav",
+      "utterance_id": "00000000000000000000000000000008",
+      "language": "en",
+      "demo_case": "clean_english_cross_lingual",
+      "expected_priority_class": 4,
+      "ground_truth": "Synthetic CC0 speech pipeline check.",
+      "synthesis": {
+        "base_frequency_hz": 260,
+        "spoken_duration_ms": 3000,
+        "leading_silence_ms": 60,
+        "trailing_silence_ms": 60,
+        "amplitude_scale": 0.29
+      },
+      "asr": {
+        "aws_transcribe": {
+          "transcript": "Synthetic CC0 speech pipeline check.",
+          "legacy_cer": 0.0
+        },
+        "whisper_base": {
+          "transcript": "Synthetic CC0 speech pipeline check.",
+          "legacy_cer": 0.0
+        },
+        "whisper_medium": {
+          "transcript": "Synthetic CC0 speech pipeline check.",
+          "legacy_cer": 0.0
+        },
+        "whisper_large": {
+          "transcript": "Synthetic CC0 speech pipeline check.",
+          "legacy_cer": 0.0
+        }
+      }
+    }
+  ]
+}

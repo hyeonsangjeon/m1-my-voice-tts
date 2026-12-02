@@ -1,0 +1,148 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t02-audio-derivatives-v1.schema.json",
+  "title": "m1-my-voice-tts T02 audio derivative record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "file_name",
+    "utterance_id",
+    "source_audio_sha256",
+    "derivatives"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "t02-audio-derivatives.v1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "file_name": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}\\.wav$"
+    },
+    "utterance_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "source_audio_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "derivatives": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pcm16_mono_16000",
+        "pcm16_mono_24000",
+        "pcm16_mono_44100"
+      ],
+      "properties": {
+        "pcm16_mono_16000": {
+          "$ref": "#/$defs/pcm16_mono_16000"
+        },
+        "pcm16_mono_24000": {
+          "$ref": "#/$defs/pcm16_mono_24000"
+        },
+        "pcm16_mono_44100": {
+          "$ref": "#/$defs/pcm16_mono_44100"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "base_derivative": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "relative_path",
+        "sha256",
+        "byte_size",
+        "sample_rate_hz",
+        "channels",
+        "sample_width_bits",
+        "frame_count"
+      ],
+      "properties": {
+        "relative_path": {
+          "type": "string"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 45
+        },
+        "sample_rate_hz": {
+          "type": "integer"
+        },
+        "channels": {
+          "const": 1
+        },
+        "sample_width_bits": {
+          "const": 16
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "pcm16_mono_16000": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_derivative"
+        },
+        {
+          "properties": {
+            "relative_path": {
+              "pattern": "^audio/pcm16_mono_16000/[0-9a-f]{2}/[0-9a-f]{32}\\.wav$"
+            },
+            "sample_rate_hz": {
+              "const": 16000
+            }
+          }
+        }
+      ]
+    },
+    "pcm16_mono_24000": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_derivative"
+        },
+        {
+          "properties": {
+            "relative_path": {
+              "pattern": "^audio/pcm16_mono_24000/[0-9a-f]{2}/[0-9a-f]{32}\\.wav$"
+            },
+            "sample_rate_hz": {
+              "const": 24000
+            }
+          }
+        }
+      ]
+    },
+    "pcm16_mono_44100": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/base_derivative"
+        },
+        {
+          "properties": {
+            "relative_path": {
+              "pattern": "^audio/pcm16_mono_44100/[0-9a-f]{2}/[0-9a-f]{32}\\.wav$"
+            },
+            "sample_rate_hz": {
+              "const": 44100
+            }
+          }
+        }
+      ]
+    }
+  }
+}

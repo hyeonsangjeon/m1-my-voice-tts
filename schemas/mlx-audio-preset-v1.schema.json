@@ -1,0 +1,280 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/mlx-audio-preset-v1.schema.json",
+  "title": "m1-my-voice-tts local Apple Silicon MLX-Audio preset",
+  "description": "Strict offline-safe local MLX-Audio inference preset for Qwen3-TTS Base models on Apple Silicon. Never embeds weights or fabricated benchmark metrics.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "preset_id",
+    "display_name",
+    "description",
+    "hardware_target",
+    "model",
+    "runtime",
+    "reference_audio_contract",
+    "generation_defaults",
+    "verification"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "mlx-audio-preset.v1"
+    },
+    "preset_id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]{1,63}(?![\\s\\S])"
+    },
+    "display_name": {
+      "$ref": "#/$defs/safeText",
+      "maxLength": 120
+    },
+    "description": {
+      "$ref": "#/$defs/safeText",
+      "maxLength": 500
+    },
+    "hardware_target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "architecture",
+        "platform",
+        "recommended_unified_memory_gb",
+        "notes"
+      ],
+      "properties": {
+        "architecture": {
+          "const": "arm64"
+        },
+        "platform": {
+          "const": "darwin"
+        },
+        "recommended_unified_memory_gb": {
+          "type": "integer",
+          "minimum": 8,
+          "maximum": 512
+        },
+        "notes": {
+          "$ref": "#/$defs/safeText",
+          "maxLength": 500
+        }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "repo_id",
+        "family",
+        "variant",
+        "output_sample_rate_hz",
+        "weights_bundled"
+      ],
+      "properties": {
+        "repo_id": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+(?![\\s\\S])"
+        },
+        "family": {
+          "const": "qwen3_tts"
+        },
+        "variant": {
+          "const": "base"
+        },
+        "output_sample_rate_hz": {
+          "const": 24000
+        },
+        "weights_bundled": {
+          "const": false
+        }
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mlx_audio_version",
+        "required_packages",
+        "offline_env",
+        "network_policy"
+      ],
+      "properties": {
+        "mlx_audio_version": {
+          "const": "0.5.1"
+        },
+        "required_packages": {
+          "type": "array",
+          "minItems": 6,
+          "maxItems": 32,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,127}(?![\\s\\S])"
+          },
+          "allOf": [
+            { "contains": { "const": "miniaudio" } },
+            { "contains": { "const": "mlx" } },
+            { "contains": { "const": "mlx-audio" } },
+            { "contains": { "const": "numpy" } },
+            { "contains": { "const": "tokenizers" } },
+            { "contains": { "const": "transformers" } }
+          ]
+        },
+        "offline_env": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "HF_HUB_OFFLINE",
+            "HF_HUB_DISABLE_TELEMETRY",
+            "TRANSFORMERS_OFFLINE"
+          ],
+          "properties": {
+            "HF_HUB_OFFLINE": {
+              "const": "1"
+            },
+            "HF_HUB_DISABLE_TELEMETRY": {
+              "const": "1"
+            },
+            "TRANSFORMERS_OFFLINE": {
+              "const": "1"
+            }
+          }
+        },
+        "network_policy": {
+          "const": "loopback_offline_only"
+        }
+      }
+    },
+    "reference_audio_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_rate_hz",
+        "channels",
+        "sample_width_bits",
+        "min_duration_ms",
+        "max_duration_ms"
+      ],
+      "properties": {
+        "sample_rate_hz": {
+          "const": 24000
+        },
+        "channels": {
+          "const": 1
+        },
+        "sample_width_bits": {
+          "const": 16
+        },
+        "min_duration_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 60000
+        },
+        "max_duration_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 120000
+        }
+      }
+    },
+    "generation_defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "supported_languages",
+        "temperature",
+        "top_k",
+        "top_p",
+        "repetition_penalty",
+        "max_tokens",
+        "stream",
+        "default_seed"
+      ],
+      "properties": {
+        "supported_languages": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 10,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": ["de", "en", "es", "fr", "it", "ja", "ko", "pt", "ru", "zh"]
+          }
+        },
+        "temperature": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 2.0
+        },
+        "top_k": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 10000
+        },
+        "top_p": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1.0
+        },
+        "repetition_penalty": {
+          "type": "number",
+          "minimum": 1.5,
+          "maximum": 10.0
+        },
+        "max_tokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100000
+        },
+        "stream": {
+          "const": false
+        },
+        "default_seed": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "offline_verification_supported",
+        "live_weights_executed",
+        "metrics_status",
+        "reported_metrics"
+      ],
+      "properties": {
+        "offline_verification_supported": {
+          "const": true
+        },
+        "live_weights_executed": {
+          "const": false
+        },
+        "metrics_status": {
+          "const": "unmeasured_offline"
+        },
+        "reported_metrics": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mos", "rtf", "cer", "wer"],
+          "properties": {
+            "mos": { "type": "null" },
+            "rtf": { "type": "null" },
+            "cer": { "type": "null" },
+            "wer": { "type": "null" }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "safeText": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u0008\\u000B\\u000C\\u000E-\\u001F\\u007F]+(?![\\s\\S])"
+    }
+  }
+}

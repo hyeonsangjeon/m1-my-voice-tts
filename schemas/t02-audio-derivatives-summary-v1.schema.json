@@ -1,0 +1,394 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/hyeonsangjeon/m1-my-voice-tts/schemas/t02-audio-derivatives-summary-v1.schema.json",
+  "title": "m1-my-voice-tts T02 audio derivative summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "derivation_id",
+    "dataset_id",
+    "record_count",
+    "source",
+    "recipe",
+    "recipe_sha256",
+    "profile_totals",
+    "manifest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "t02-audio-derivatives-summary.v1"
+    },
+    "derivation_id": {
+      "type": "string",
+      "pattern": "^drv_[0-9a-f]{32}$"
+    },
+    "dataset_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*$"
+    },
+    "record_count": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "recipe": {
+      "$ref": "#/$defs/recipe"
+    },
+    "recipe_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "profile_totals": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pcm16_mono_16000",
+        "pcm16_mono_24000",
+        "pcm16_mono_44100"
+      ],
+      "properties": {
+        "pcm16_mono_16000": {
+          "$ref": "#/$defs/profile_total"
+        },
+        "pcm16_mono_24000": {
+          "$ref": "#/$defs/profile_total"
+        },
+        "pcm16_mono_44100": {
+          "$ref": "#/$defs/profile_total"
+        }
+      }
+    },
+    "manifest": {
+      "$ref": "#/$defs/file_fingerprint"
+    }
+  },
+  "$defs": {
+    "file_fingerprint": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "byte_size",
+        "sha256"
+      ],
+      "properties": {
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "archive_byte_size",
+        "archive_sha256",
+        "manifest_byte_size",
+        "manifest_sha256"
+      ],
+      "properties": {
+        "archive_byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "archive_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "manifest_byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "manifest_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sample_rate_hz",
+        "consumers"
+      ],
+      "properties": {
+        "sample_rate_hz": {
+          "type": "integer"
+        },
+        "consumers": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "recipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "builder",
+        "channel_transform",
+        "codec",
+        "container_writers",
+        "source_sample_rate_hz",
+        "profiles",
+        "resampler",
+        "toolchain"
+      ],
+      "properties": {
+        "builder": {
+          "$ref": "#/$defs/builder"
+        },
+        "channel_transform": {
+          "const": "select_left_from_verified_dual_mono"
+        },
+        "codec": {
+          "const": "pcm_s16le"
+        },
+        "container_writers": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "canonical",
+            "resampled"
+          ],
+          "properties": {
+            "canonical": {
+              "const": "wav_riff_python_stdlib"
+            },
+            "resampled": {
+              "const": "ffmpeg_wav_bitexact"
+            }
+          }
+        },
+        "source_sample_rate_hz": {
+          "const": 44100
+        },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "pcm16_mono_16000",
+            "pcm16_mono_24000",
+            "pcm16_mono_44100"
+          ],
+          "properties": {
+            "pcm16_mono_16000": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/profile"
+                },
+                {
+                  "properties": {
+                    "sample_rate_hz": {
+                      "const": 16000
+                    },
+                    "consumers": {
+                      "const": [
+                        "voxcpm2_audio_encoder"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "pcm16_mono_24000": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/profile"
+                },
+                {
+                  "properties": {
+                    "sample_rate_hz": {
+                      "const": 24000
+                    },
+                    "consumers": {
+                      "const": [
+                        "cosyvoice3",
+                        "qwen3_tts_12hz"
+                      ]
+                    }
+                  }
+                }
+              ]
+            },
+            "pcm16_mono_44100": {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/profile"
+                },
+                {
+                  "properties": {
+                    "sample_rate_hz": {
+                      "const": 44100
+                    },
+                    "consumers": {
+                      "const": [
+                        "canonical_mono_archive"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "resampler": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "engine",
+            "filter_size",
+            "phase_shift",
+            "linear_interp",
+            "dither_method",
+            "output_sample_format",
+            "process_strategy"
+          ],
+          "properties": {
+            "engine": {
+              "const": "ffmpeg_swr"
+            },
+            "filter_size": {
+              "const": 32
+            },
+            "phase_shift": {
+              "const": 10
+            },
+            "linear_interp": {
+              "const": false
+            },
+            "dither_method": {
+              "const": "none"
+            },
+            "output_sample_format": {
+              "const": "s16le"
+            },
+            "process_strategy": {
+              "const": "one_ffmpeg_process_per_source_member_for_all_resampled_profiles"
+            }
+          }
+        },
+        "toolchain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "version_line",
+            "binary_sha256",
+            "version_output_sha256"
+          ],
+          "properties": {
+            "name": {
+              "const": "ffmpeg"
+            },
+            "version_line": {
+              "type": "string",
+              "pattern": "^ffmpeg version "
+            },
+            "binary_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "version_output_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "builder": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "builder_contract_version",
+        "profile_inventory_serialization",
+        "python_implementation",
+        "python_version",
+        "stdlib_wav_writer"
+      ],
+      "properties": {
+        "builder_contract_version": {
+          "const": "t02-audio-builder.v2"
+        },
+        "profile_inventory_serialization": {
+          "const": "relative_path_nul_sha256_nul_byte_size_nul_frame_count_lf.v1"
+        },
+        "python_implementation": {
+          "type": "string",
+          "minLength": 1
+        },
+        "python_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+"
+        },
+        "stdlib_wav_writer": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "module",
+            "contract",
+            "probe_pcm_sha256",
+            "probe_wav_sha256"
+          ],
+          "properties": {
+            "module": {
+              "const": "wave"
+            },
+            "contract": {
+              "const": "seekable_riff_pcm16_mono.v1"
+            },
+            "probe_pcm_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            },
+            "probe_wav_sha256": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          }
+        }
+      }
+    },
+    "profile_total": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "record_count",
+        "frame_count",
+        "byte_size",
+        "inventory_sha256"
+      ],
+      "properties": {
+        "record_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "byte_size": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "inventory_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}
